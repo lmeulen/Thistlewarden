@@ -21,4 +21,4 @@ ruff==0.17.6
 types-jsonschema==4.26.0.20261006
 types-regex==2026.11.19.20261122
 types-simplejson==4.3.0.20261112
-types-waitress==3.0.1.20260724
+types-waitress==3.0.1.20261122
