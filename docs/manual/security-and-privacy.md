@@ -59,7 +59,7 @@ Imports are untrusted input. Obtain golden-set and configuration files only from
 
 Exports can contain sensitive test and result content. Golden-set exports include test material. Run exports may include prompts, expected answers, candidate answers, evaluation data, metrics, and costs. Store exports in approved encrypted locations, restrict recipients, and delete temporary downloads when no longer needed. Never commit them to public or shared source repositories.
 
-Configuration exports omit API keys and secret-header values, but still contain operational information such as endpoint URLs, model settings, and test material. Treat them as confidential where appropriate. Before sharing any export, inspect it and apply organization-approved redaction process.
+Configuration exports omit API keys, OAuth client secrets, access tokens, and secret-header values, but still contain operational information such as endpoint URLs, OAuth client IDs and scopes, model settings, and test material. Treat them as confidential where appropriate. Before sharing any export, inspect it and apply organization-approved redaction process.
 
 Backup copies need same or stronger protection as live data. Preserve encryption-key material needed for recovery separately and securely; loss of key can make encrypted secrets unrecoverable, while exposure defeats at-rest protection.
 

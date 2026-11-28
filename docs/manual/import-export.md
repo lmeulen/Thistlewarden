@@ -87,7 +87,7 @@ To import:
 3. Select **Preview** and inspect counts, conflicts/remaps, archives, and missing secrets.
 4. For either archive mode, explicitly confirm archiving.
 5. Select **Import preview** to commit.
-6. Add required API keys and secret headers through endpoint management before provider calls.
+6. Add required API keys, OAuth client secrets, and secret headers through endpoint management before provider calls.
 
 Import commits atomically: valid configuration changes are applied together, or no partial bundle is written. Selective-backup manifests and integrity metadata are validated before preview or restore; altered or incomplete manifests are rejected. In replace mode, a selective backup archives records only in explicitly selected categories, not omitted categories or dependencies included automatically. Archive-all mode archives every active endpoint, model profile, Judge execution profile, and golden set before importing the backup, including categories omitted from a selective backup. Immutable Judge definitions and historical runs are retained; identity conflicts remain blocking errors. Imported endpoints with missing secrets cannot make provider calls until secrets are entered locally.
 

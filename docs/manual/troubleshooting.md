@@ -13,7 +13,7 @@ Symptoms: **Test model** fails, run result is **Error**, or page shows `NETWORK_
 1. Confirm application is running locally and endpoint plus model profile are active.
 2. Verify selected **API format** matches provider protocol.
 3. Copy complete **Completions URL** from provider documentation. Do not use website/console URL or put key in URL.
-4. Confirm external provider uses HTTPS. Plain HTTP is allowed only for loopback or explicitly trusted internal endpoint.
+4. Confirm external provider uses HTTPS. Endpoint form permits plain HTTP only for localhost or loopback.
 5. Verify exact model ID and remove unsupported inference/custom parameters.
 6. Ask operator to confirm DNS, firewall, route, and provider availability.
 7. Check timeout and response/answer size limits.
@@ -23,7 +23,7 @@ Endpoint save validates configuration shape only. Model test proves representati
 
 ### Authentication and rate-limit errors
 
-Authentication failure usually means missing, expired, revoked, malformed, or incorrectly placed key/header. Open endpoint and compare API-key header, prefix, and additional headers with provider documentation. On edit, blank existing secret keeps saved value; enter new value only to replace it. Save, then use **Test model**.
+Authentication failure usually means missing, expired, revoked, malformed, or incorrectly placed credential/header. Open endpoint and compare its selected authentication method with provider documentation. For API-key authentication, check API-key header, prefix, and additional headers. For OAuth client credentials, check token URL, client ID, client secret, optional scope, and provider support for form-encoded `client_id` and `client_secret`; OAuth token errors show only HTTP status to avoid exposing token responses. On edit, blank existing secret keeps saved value; enter new value only to replace it. Save, then use **Test model**.
 
 Rate-limit errors indicate request, token, concurrency, quota, or account limits. Thistlewarden retries eligible failures within endpoint policy, but persistent failures become error results.
 

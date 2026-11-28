@@ -91,7 +91,7 @@ Configuration exchange uses secret-free JSON bundle with:
 - `golden_sets` optionally referencing Judge-profile UUIDs; and
 - `golden_set_items` referencing golden-set UUIDs and exact published Judge versions where applicable.
 
-Every object has globally unique UUID `id` and object-specific `data`. API keys and secret-header values are always `null`/missing and must be entered locally after import. Run history is not part of configuration bundle.
+Every object has globally unique UUID `id` and object-specific `data`. API keys, OAuth client secrets, and secret-header values are always `null`/missing and must be entered locally after import. OAuth token URL, client ID, and scope remain configuration data. Run history is not part of configuration bundle.
 
 Import behavior:
 

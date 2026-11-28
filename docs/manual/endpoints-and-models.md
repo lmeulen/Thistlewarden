@@ -20,17 +20,17 @@ An endpoint defines one provider connection using either OpenAI-compatible or An
 4. Select **API format**: **OpenAI-compatible** for Chat Completions or **Anthropic-compatible** for native Messages requests and events.
 5. Enter the required **Completions URL**. This must be the provider's full HTTP(S) inference URL, not its website or management console.
 6. Enter **Models URL** when the provider exposes a model-list endpoint and you want to use model discovery. Leave it empty if model discovery is unavailable or you will enter model IDs manually.
-7. Enter the API key and authentication settings required by the provider. See [Authentication and headers](#authentication-and-headers).
+7. Select the authentication method and enter credentials required by the provider. See [Authentication and headers](#authentication-and-headers).
 
 | Field | First-run need | Safe guidance |
 |---|---|---|
 | Name | Required | Use a non-secret label, such as `Development provider`. |
 | API format | Required | Select protocol implemented by completions URL. Existing endpoints default to OpenAI-compatible. |
 | Completions URL | Required | Copy provider's complete Chat Completions or Messages API URL. |
-| API key | Usually required | Paste only approved provider credential; it is not shown after save. |
+| Authentication | Required | Select API key or OAuth client credentials. Saved secret values are never shown. |
 | Models URL | Optional | Add only when provider supports model discovery. |
 | Timeout, retries, rate limits | Optional | Keep defaults until provider documents different limits. |
-| Extra headers / trusted HTTP | Advanced | Configure only when provider documentation requires them. |
+| Extra headers | Advanced | Configure only when provider documentation requires them. |
 8. Review timeout, retry, and rate-limit values. Defaults are suitable for an initial connection; use provider-specific limits when known.
 9. Leave **Active** selected when the endpoint should be available for new model profiles and runs.
 10. Select **Save**.
@@ -148,7 +148,7 @@ Before changing a live endpoint, consider its dependent model profiles. A change
 
 When editing secrets:
 
-- leave the **API key** blank to retain its current saved value;
+- leave the **API key** or OAuth **Client secret** blank to retain its current saved value;
 - leave an existing secret additional-header value blank to retain it;
 - enter a value only to replace an existing secret or add a new one;
 - remember that saved secret values are never displayed.

@@ -2,7 +2,7 @@
 
 ## [0.4.0] - 2026-11-28
 
-Beta feature release.
+Feature release.
 
 ### Highlights
 
