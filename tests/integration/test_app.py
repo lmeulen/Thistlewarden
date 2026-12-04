@@ -129,7 +129,7 @@ def test_index_renders_english_page_with_empty_dashboard(app) -> None:
     footer = page.split('<footer class="site-footer">', 1)[1].split("</footer>", 1)[0]
     assert "app-icon.svg" not in footer
     assert '<strong class="footer-product">Thistlewarden</strong>' in footer
-    assert "<span>Local single-user evaluator</span>" in page
+    assert "<span>Local language model evaluator</span>" in page
 
 
 def test_settings_page_remains_available_but_is_not_in_top_navigation(app) -> None:
@@ -172,12 +172,15 @@ def test_header_links_open_github_and_local_manual(app) -> None:
         '<a class="header-icon" href="https://github.com/lmeulen/Thistlewarden" '
         'target="_blank" rel="noopener noreferrer" title="GitHub project">'
     )
-    manual = '<a class="header-icon" href="/manual/" title="User manual">'
+    manual = (
+        '<a class="header-icon" href="/manual/" target="_blank" rel="noopener noreferrer" '
+        'title="User manual (opens in a new tab)">'
+    )
 
     assert github in page
     assert manual in page
     assert "GitHub project (opens in a new tab)" in page
-    assert '<span class="sr-only">User manual</span>' in page
+    assert '<span class="sr-only">User manual (opens in a new tab)</span>' in page
     assert "master/docs/manual/README.md" not in page
     assert page.count('<svg viewBox="0 0 24 24" aria-hidden="true">') == 2
     assert page.index(github) < page.index(manual) < page.index('id="theme-toggle"')

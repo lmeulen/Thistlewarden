@@ -236,7 +236,28 @@ def run_new() -> str | Response:
         )
         set_pagination = _page_details(set_page, _RUN_SET_PAGE_SIZE, set_total)
     models = [model for model in _all_models() if model.data.active]
-    judges = [judge for judge in _judge_service().list_all() if judge.data.active]
+    all_judges = _judge_service().list_all()
+    judges = [judge for judge in all_judges if judge.data.active]
+    judge_names = {str(judge.id): judge.data.name for judge in judges}
+    all_judge_names = {str(judge.id): judge.data.name for judge in all_judges}
+    global_judge_name = next(
+        (judge.data.name for judge in judges if judge.data.is_global_default), None
+    )
+    set_summaries = _run_views().golden_set_summaries()
+    for golden_set in golden_sets:
+        summary = set_summaries.get(str(golden_set.id))
+        if summary is None:
+            continue
+        override_id = str(_judge_service().golden_set_override(golden_set.id) or "")
+        summary["judge"] = (
+            f"Golden-set override: {judge_names[override_id]}"
+            if override_id in judge_names
+            else "Golden-set Judge override is inactive or unavailable"
+            if override_id in all_judge_names or override_id
+            else f"Global default: {global_judge_name}"
+            if global_judge_name
+            else "No active Judge profile"
+        )
     if defaults:
         selected_set_id = defaults["golden_set_id"]
         if not any(str(item.id) == selected_set_id for item in golden_sets):
@@ -296,7 +317,7 @@ def run_new() -> str | Response:
         judges=judges,
         concurrency=settings.run_concurrency,
         max_profiles=settings.max_model_profiles_per_run,
-        set_summaries=_run_views().golden_set_summaries(),
+        set_summaries=set_summaries,
         defaults=defaults,
         rerun_source=rerun_source,
         rerun_warnings=rerun_warnings,

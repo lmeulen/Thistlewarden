@@ -36,7 +36,7 @@ Use this manual to connect approved model providers, build repeatable tests, run
 ## Manage Thistlewarden
 
 - [Review application settings](settings.md) — Know which values are editable, environment-controlled, dynamic, or restart-required.
-- [Protect security and privacy](security-and-privacy.md) — Handle credentials, prompts, answers, databases, backups, and exports safely.
+- [Keep evaluation data safe](security-and-privacy.md) — Protect credentials, test material, local files, backups, and exports.
 - [Configuration reference](../configuration.md) — Operator reference for environment variables, topology, retries, and file formats.
 
 Maintainer-only references: [release procedure](../release.md), [custom Judge extensions](../judge-extensions.md), and [screenshot reproduction](screenshots.md).

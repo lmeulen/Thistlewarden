@@ -369,6 +369,14 @@ def test_new_model_can_copy_profile_and_select_discovered_model(app, monkeypatch
     assert 'name="max_tokens" value="321"' in text
     assert '{"seed": 7}' in text
     assert "1.2" in text and "3.4" in text
+    assert '<details class="advanced-settings" open>' in text
+    assert '<details class="wide advanced-settings" open>' in text
+    assert "Advanced request settings" in text
+    assert "Advanced pricing settings" in text
+
+    default_text = client.get(f"/endpoints/{endpoint.id}/models/new").get_data(as_text=True)
+    assert '<details class="advanced-settings">' in default_text
+    assert '<details class="wide advanced-settings">' in default_text
 
 
 def test_new_model_rejects_copy_source_from_other_endpoint(app) -> None:
@@ -537,8 +545,9 @@ def test_unexpected_model_test_exception_is_visible_without_detail(app, monkeypa
     assert sensitive_detail not in text
 
 
-def test_endpoint_form_omits_http_trust_checkboxes(app) -> None:
-    text = app.test_client().get("/endpoints/new").get_data(as_text=True)
+def test_endpoint_form_progressively_discloses_advanced_connection_settings(app) -> None:
+    client = app.test_client()
+    text = client.get("/endpoints/new").get_data(as_text=True)
 
     assert 'name="trusted_internal_http"' not in text
     assert 'name="security_warning_confirmed"' not in text
@@ -546,6 +555,21 @@ def test_endpoint_form_omits_http_trust_checkboxes(app) -> None:
     assert "I confirm that unsecured HTTP may expose traffic and secrets." not in text
     assert 'class="wide oauth-client-credentials"' in text
     assert 'class="help oauth-help"' in text
+    assert '<details class="wide advanced-settings">' in text
+    assert "Advanced connection settings" in text
+    assert 'name="api_key_header"' in text
+    assert 'name="timeout_seconds"' in text
+
+    endpoint = app.extensions["endpoint_service"].create(
+        {
+            "name": "Advanced provider",
+            "completions_url": "https://provider.example/v1/chat/completions",
+            "api_key_header": "X-API-Key",
+            "max_retries": 4,
+        }
+    )
+    edited = client.get(f"/endpoints/{endpoint.id}").get_data(as_text=True)
+    assert '<details class="wide advanced-settings" open>' in edited
 
 
 def test_endpoints_overview_shows_api_key_status_without_exposing_secrets(app) -> None:

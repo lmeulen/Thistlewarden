@@ -188,14 +188,12 @@ def test_new_run_preview_targets_creation_form_and_uses_english(app) -> None:
     assert text.index('name="name" form="run-create-form"') < text.index(
         "<legend>Golden set</legend>"
     )
-    for heading in (
-        "Run preview",
-        "Model profiles",
-        "Judge profile",
-        "Quality gates",
-        "Start run",
-    ):
+    for heading in ("Run preview", "Model profiles", "Start run"):
         assert f"<legend>{heading}</legend>" in text
+    assert '<details class="advanced-settings run-optional-settings">' in text
+    assert "<summary>Optional Judge and run settings</summary>" in text
+    assert "<summary>Replace quality gates for this run</summary>" in text
+    assert '<details class="advanced-settings run-optional-settings" open>' not in text
     assert 'name="golden_set_id" form="run-create-form" required' in text
     assert "document.getElementById('run-create-form')" in text
     assert "document.querySelector('form')" not in text
@@ -205,6 +203,9 @@ def test_new_run_preview_targets_creation_form_and_uses_english(app) -> None:
     assert '"active_target_calls": 1' in text
     assert "configured user turns" in text
     assert "target calls" in text
+    assert "Inherited Judge:" in text
+    assert "Inherited golden-set gates:" in text
+    assert "No active Judge profile" in text
 
 
 def test_rerun_opens_editable_prefilled_form_without_starting(app) -> None:
@@ -238,6 +239,8 @@ def test_rerun_opens_editable_prefilled_form_without_starting(app) -> None:
     assert f'<option value="{golden}" selected>' in text
     assert f'value="{model}" checked' in text
     assert ">Copied note</textarea>" in text
+    assert '<details class="advanced-settings run-optional-settings" open>' in text
+    assert text.count('<details class="advanced-settings run-optional-settings" open>') == 2
     assert 'name="override_gates" checked' in text
     assert 'name="min_weighted_score" value="0.91"' in text
     assert 'name="max_total_cost" value="1.25"' in text

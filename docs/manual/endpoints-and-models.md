@@ -31,7 +31,7 @@ An endpoint defines one provider connection using either OpenAI-compatible or An
 | Models URL | Optional | Add only when provider supports model discovery. |
 | Timeout, retries, rate limits | Optional | Keep defaults until provider documents different limits. |
 | Extra headers | Advanced | Configure only when provider documentation requires them. |
-8. Review timeout, retry, and rate-limit values. Defaults are suitable for an initial connection; use provider-specific limits when known.
+8. Leave **Advanced connection settings** closed for an initial connection. Open it only when provider documentation requires custom headers, retry behavior, or rate limits; saved non-default advanced settings reopen automatically for review.
 9. Leave **Active** selected when the endpoint should be available for new model profiles and runs.
 10. Select **Save**.
 11. After saving, select **Test connection and discover models** to verify access and retrieve available models, if supported.
@@ -241,7 +241,7 @@ A model profile selects one external model on an endpoint and defines how Thistl
 3. Enter the provider's exact **External model ID**.
 4. Enter a clear **Display name**. This name appears in run selection and results.
 5. Optionally add a description explaining the profile's intended use.
-6. Configure inference settings and prices as needed.
+6. Optionally set **Temperature** and **Maximum output tokens**. Leave **Advanced request settings** and **Advanced pricing settings** closed until provider documentation or cost reporting requires them; saved advanced values reopen automatically for review.
 7. Keep **Active** selected if the profile should be available for new runs.
 8. Save the profile, then use **Test model** to verify it.
 
