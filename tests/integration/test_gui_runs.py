@@ -190,11 +190,30 @@ def test_new_run_preview_targets_creation_form_and_uses_english(app) -> None:
     )
     for heading in ("Run preview", "Model profiles", "Start run"):
         assert f"<legend>{heading}</legend>" in text
+    assert text.index("<legend>Model profiles</legend>") < text.index(
+        "<legend>Run preview</legend>"
+    )
+    assert text.index("<legend>Run preview</legend>") < text.index("<legend>Start run</legend>")
     assert '<details class="advanced-settings run-optional-settings">' in text
     assert "<summary>Optional Judge and run settings</summary>" in text
     assert "<summary>Replace quality gates for this run</summary>" in text
     assert '<details class="advanced-settings run-optional-settings" open>' not in text
-    assert 'name="golden_set_id" form="run-create-form" required' in text
+    assert 'id="golden-set-search"' in text
+    assert 'class="golden-set-combobox"' in text
+    assert 'role="combobox"' in text
+    assert 'role="listbox"' in text
+    assert 'name="golden_set_id" form="run-create-form"' in text
+    assert "Choose an active golden set from the list." in text
+    assert 'class="model-combobox"' in text
+    assert 'id="model-search"' in text
+    assert 'id="model-options" class="model-options" role="listbox" hidden' in text
+    assert 'id="model-inputs" hidden' in text
+    assert 'id="selected-models" class="selected-models" aria-live="polite"' in text
+    assert "data-model-id=" in text
+    assert 'role="option" data-model-id=' in text
+    assert 'type="checkbox" aria-label="Select ' in text
+    assert "Select at most" in text
+    assert 'name="set_query"' not in text
     assert "document.getElementById('run-create-form')" in text
     assert "document.querySelector('form')" not in text
     assert "Choose a golden set and models." in text
@@ -236,7 +255,7 @@ def test_rerun_opens_editable_prefilled_form_without_starting(app) -> None:
     assert form.status_code == 200
     assert "<h1>Rerun configuration</h1>" in text
     assert 'value="Rerun of Historical configuration"' in text
-    assert f'<option value="{golden}" selected>' in text
+    assert f'name="golden_set_id" form="run-create-form" value="{golden}"' in text
     assert f'value="{model}" checked' in text
     assert ">Copied note</textarea>" in text
     assert '<details class="advanced-settings run-optional-settings" open>' in text

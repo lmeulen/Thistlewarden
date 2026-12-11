@@ -73,6 +73,18 @@ class GoldenSetService:
             active_only=active_only,
         )
 
+    def list_active_sets(self) -> list[GoldenSetRecord]:
+        page = 1
+        records: list[GoldenSetRecord] = []
+        while True:
+            batch, total = self._repository.search_sets(
+                page=page, per_page=100, query=None, active_only=True
+            )
+            records.extend(batch)
+            if len(records) >= total:
+                return records
+            page += 1
+
     def get_set(self, set_id: UUID) -> GoldenSetRecord:
         result = self._repository.get_set(set_id)
         if result is None:

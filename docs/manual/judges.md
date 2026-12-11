@@ -40,7 +40,7 @@ On **Judges**, use **Judge profiles** and select **Add judge profile**. A judge 
 Complete these fields:
 
 1. Enter unique, descriptive **Name**, such as `Quality judge — GPT-4 low temperature`.
-2. Select configured **Model profile** for judge calls.
+2. Select configured **Model profile** for judge calls. Standard installations use built-in OpenAI-compatible Judge implementation automatically; implementation controls appear only when trusted local Judge extensions are installed.
 3. Set either low **Temperature** for conventional models or **Reasoning effort** (for example `low`, `medium`, or `high`) for reasoning models. Leave both empty to inherit model-profile inference settings. Reasoning effort uses reasoning field path configured on selected model profile.
 4. Optionally set positive **Max. output tokens** for judge response.
 5. Select **Active** when profile is ready. Optionally select **Global default**.

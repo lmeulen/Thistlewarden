@@ -686,7 +686,7 @@ def test_golden_set_and_case_pagination_reaches_101st_record(app) -> None:
     )
 
 
-def test_run_form_can_find_and_select_101st_golden_set(app) -> None:
+def test_run_form_lists_all_active_golden_sets_in_typable_picker(app) -> None:
     client = app.test_client()
     service = app.extensions["golden_set_service"]
     records = [
@@ -694,17 +694,16 @@ def test_run_form_can_find_and_select_101st_golden_set(app) -> None:
         for index in range(1, 102)
     ]
 
-    page = client.get("/runs/new?set_page=5").get_data(as_text=True)
-    assert "Showing 101–101 of 101 matching active golden sets." in page
-    assert f'value="{records[-1].id}"' in page
-    assert "Run set 101 · 1.0" in page
-    assert "Page 5 of 5" in page
-
-    searched = client.get("/runs/new?set_query=Run+set+101").get_data(as_text=True)
-    assert "Showing 1–1 of 1 matching active golden sets." in searched
-    assert f'value="{records[-1].id}"' in searched
-    assert 'name="set_query" value="Run set 101"' in searched
-    assert "set_query=Run+set+101" in searched or "set_query=Run%20set%20101" in searched
+    page = client.get("/runs/new").get_data(as_text=True)
+    assert 'id="golden-set-search"' in page
+    assert 'role="combobox"' in page
+    assert 'role="listbox"' in page
+    assert 'name="golden_set_id" form="run-create-form"' in page
+    assert f'data-set-id="{records[-1].id}"' in page
+    assert 'data-label="Run set 101 · 1.0"' in page
+    assert 'name="set_query"' not in page
+    assert "Showing 101" not in page
+    assert "Page 5 of 5" not in page
 
 
 def test_quality_gates_and_golden_json_import_preview(app) -> None:
@@ -763,9 +762,13 @@ def test_judge_form_and_secret_free_configuration_preview(app) -> None:
     assert judge.status_code == 200
     judge_text = judge.get_data(as_text=True)
     assert "Judge profile created" in judge_text
-    assert 'name="implementation_config" rows="5">{}</textarea>' in judge_text
-    assert "has no implementation settings" in judge_text
-    assert "Test cases select immutable evaluation presets with rubric and threshold." in judge_text
+    assert 'name="implementation_id"' not in judge_text
+    assert 'name="implementation_version"' not in judge_text
+    assert 'name="implementation_config"' not in judge_text
+    assert '<details class="wide advanced-settings">' in judge_text
+    assert "<summary>Advanced</summary>" in judge_text
+    assert 'name="max_output_tokens"' in judge_text
+    assert "Execution profile selects judge model and provider-call settings." in judge_text
     connection = app.extensions["database_factory"].connect()
     try:
         stored_semantics = connection.execute(

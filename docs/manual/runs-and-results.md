@@ -15,7 +15,7 @@ A run evaluates every enabled test case in one active golden set against one or 
 *Runs overview. Select rows to perform bulk deletion of terminal runs.*
 
 1. Enter a descriptive **Name**. Include purpose, suite version, and comparison when useful, for example `Support regression 1.2 — GPT-4.1 vs GPT-5`.
-2. Choose an active **Golden set**.
+2. Start typing in **Golden set** to filter active suites, then choose one from list.
 3. Select one or more active **Model profiles**.
 4. Review inherited Judge and quality-gate configuration in **Run preview**. If the golden set contains LLM-judge test cases, ensure an active Judge profile resolves from its golden-set override or global default.
 5. Open **Optional Judge and run settings** only to select a run-specific Judge override or add a private operational **Note**. Open **Replace quality gates for this run** only to replace inherited gates; enabling an empty replacement means no gates.

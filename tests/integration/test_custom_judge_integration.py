@@ -69,6 +69,11 @@ def test_profile_selection_snapshot_export_and_absent_plugin_history(tmp_path: P
         register_judges=register_custom,
     )
     assert app.extensions["judge_implementation_registry"].frozen
+    judge_form = app.test_client().get("/judges/new")
+    judge_form_text = judge_form.get_data(as_text=True)
+    assert 'name="implementation_id"' in judge_form_text
+    assert 'value="test.custom"' in judge_form_text
+    assert 'name="implementation_config"' in judge_form_text
     endpoint = app.extensions["endpoint_service"].create(
         {"name": "P", "completions_url": "https://provider.test/v1/chat/completions"}
     )

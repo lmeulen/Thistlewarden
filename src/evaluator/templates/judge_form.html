@@ -14,6 +14,7 @@
       {% endfor %}
     </select>
   </label>
+  {% if show_implementation_controls %}
   <label>Implementation
     <select name="implementation_id" required>
       {% for implementation_id,implementation_version in implementations %}
@@ -25,19 +26,27 @@
   <label class="wide">Implementation configuration (JSON object)
     <textarea name="implementation_config" rows="5">{{ d.implementation_config|tojson if d else '{}' }}</textarea>
   </label>
-  <p class="help wide">The built-in OpenAI-compatible implementation has no implementation settings, so <code>{}</code> is expected. Test cases select immutable evaluation presets with rubric and threshold.</p>
-  <fieldset class="wide">
-    <legend>Inference override</legend>
-    <p>Set either temperature or reasoning effort. Leave both empty to use model profile settings. Reasoning effort uses model profile’s configured reasoning field path.</p>
-    <div class="form-grid">
-      <label>Temperature<input type="number" step="any" min="0" max="2" name="temperature" value="{{ d.temperature if d and d.temperature is not none else '' }}"></label>
-      <label>Reasoning effort<input name="reasoning_value" value="{{ d.reasoning_value or '' if d else '' }}" placeholder="e.g. low, medium, high"></label>
+  <p class="help wide">Test cases select immutable evaluation presets with rubric and threshold.</p>
+  {% endif %}
+  <details class="wide advanced-settings">
+    <summary>Advanced</summary>
+    <div class="advanced-settings-content form-grid">
+      <fieldset class="wide">
+        <legend>Inference override</legend>
+        <p>Set either temperature or reasoning effort. Leave both empty to use model profile settings. Reasoning effort uses model profile’s configured reasoning field path.</p>
+        <div class="form-grid">
+          <label>Temperature<input type="number" step="any" min="0" max="2" name="temperature" value="{{ d.temperature if d and d.temperature is not none else '' }}"></label>
+          <label>Reasoning effort<input name="reasoning_value" value="{{ d.reasoning_value or '' if d else '' }}" placeholder="e.g. low, medium, high"></label>
+        </div>
+      </fieldset>
+      <label>Max. output tokens<input type="number" min="1" name="max_output_tokens" value="{{ d.max_output_tokens or '' if d else '' }}"></label>
     </div>
-  </fieldset>
-  <label>Max. output tokens<input type="number" min="1" name="max_output_tokens" value="{{ d.max_output_tokens or '' if d else '' }}"></label>
+  </details>
   <label class="check"><input type="checkbox" name="is_global_default" {% if d and d.is_global_default %}checked{% endif %}> Global default</label>
   <label class="check"><input type="checkbox" name="active" {% if not d or d.active %}checked{% endif %}> Active</label>
   <div class="actions wide"><button>Save</button><a href="{{ url_for('gui.judges_page') }}">Back</a></div>
 </form>
+{% if show_implementation_controls %}
 <script nonce="{{ csp_nonce() }}">(function(){var select=document.querySelector('[name=implementation_id]'),version=document.querySelector('[name=implementation_version]');function sync(){version.value=select.options[select.selectedIndex].dataset.version}select.addEventListener('change',sync);sync()})();</script>
+{% endif %}
 {% endblock %}

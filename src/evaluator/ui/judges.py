@@ -47,11 +47,13 @@ def judge_new() -> str | Response:
             return redirect(url_for("gui.judge_edit", profile_id=record.id))
         except (ApiError, ValueError) as exc:
             flash(_error_message(exc), "error")
+    implementations = current_app.extensions["judge_implementation_registry"].identities()
     return render_template(
         "judge_form.html",
         judge=None,
         models=_all_models(),
-        implementations=current_app.extensions["judge_implementation_registry"].identities(),
+        implementations=implementations,
+        show_implementation_controls=len(implementations) > 1,
     )
 
 
@@ -66,11 +68,13 @@ def judge_edit(profile_id: UUID) -> str | Response:
             return redirect(url_for("gui.judge_edit", profile_id=profile_id))
         except (ApiError, ValueError) as exc:
             flash(_error_message(exc), "error")
+    implementations = current_app.extensions["judge_implementation_registry"].identities()
     return render_template(
         "judge_form.html",
         judge=judge,
         models=_all_models(),
-        implementations=current_app.extensions["judge_implementation_registry"].identities(),
+        implementations=implementations,
+        show_implementation_controls=len(implementations) > 1,
     )
 
 

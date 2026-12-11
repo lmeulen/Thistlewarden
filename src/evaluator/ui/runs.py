@@ -7,7 +7,6 @@ from werkzeug.wsgi import ClosingIterator
 
 from evaluator.run_exports import ExportFormat
 from evaluator.ui.shared import (
-    _RUN_SET_PAGE_SIZE,
     RESULT_PAGE_SIZE,
     UUID,
     Any,
@@ -26,8 +25,6 @@ from evaluator.ui.shared import (
     _judge_service,
     _onboarding_service,
     _optional,
-    _page_details,
-    _requested_page,
     _run_comparisons,
     _run_exports,
     _run_queue,
@@ -217,24 +214,7 @@ def run_new() -> str | Response:
             defaults = _run_views().rerun_defaults(rerun_source)
         except (ValueError, ApiError):
             abort(404)
-    set_page = _requested_page("set_page")
-    set_query = (request.args.get("set_query") or "").strip()[:200]
-    golden_sets, set_total = service.search_sets(
-        set_page,
-        _RUN_SET_PAGE_SIZE,
-        query=set_query,
-        active_only=True,
-    )
-    set_pagination = _page_details(set_page, _RUN_SET_PAGE_SIZE, set_total)
-    if set_pagination["page"] != set_page:
-        set_page = set_pagination["page"]
-        golden_sets, set_total = service.search_sets(
-            set_page,
-            _RUN_SET_PAGE_SIZE,
-            query=set_query,
-            active_only=True,
-        )
-        set_pagination = _page_details(set_page, _RUN_SET_PAGE_SIZE, set_total)
+    golden_sets = service.list_active_sets()
     models = [model for model in _all_models() if model.data.active]
     all_judges = _judge_service().list_all()
     judges = [judge for judge in all_judges if judge.data.active]
@@ -263,9 +243,7 @@ def run_new() -> str | Response:
         if not any(str(item.id) == selected_set_id for item in golden_sets):
             try:
                 selected_set = service.get_set(UUID(selected_set_id))
-                if selected_set.data.active:
-                    golden_sets = [selected_set, *golden_sets]
-                else:
+                if not selected_set.data.active:
                     rerun_warnings.append("Original golden set is no longer active.")
             except ApiError:
                 rerun_warnings.append("Original golden set is no longer available.")
@@ -311,8 +289,6 @@ def run_new() -> str | Response:
     return render_template(
         "run_form.html",
         golden_sets=golden_sets,
-        set_query=set_query,
-        set_pagination=set_pagination,
         models=models,
         judges=judges,
         concurrency=settings.run_concurrency,
