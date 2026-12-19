@@ -55,7 +55,7 @@ dev = [
   "ruff==0.17.6",
   "types-jsonschema==4.26.0.20261006",
   "types-regex==2026.12.8.20261209",
-  "types-simplejson==4.3.0.20261112",
+  "types-simplejson==4.3.0.20261216",
   "types-waitress==3.0.1.20261202",
 ]
 
