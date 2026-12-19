@@ -29,7 +29,7 @@ dependencies = [
   "mistune==3.4.0",
   "pydantic==2.14.4",
   "python-dotenv==1.2.4",
-  "regex==2026.12.8",
+  "regex==2026.12.10",
   "simplejson==4.3.0",
   "waitress==3.0.2",
 ]
@@ -47,14 +47,14 @@ thistlewarden-admin = "evaluator.cli:main"
 [project.optional-dependencies]
 dev = [
   "build==1.6.1",
-  "mypy==2.4.1",
+  "mypy==2.5.0",
   "pip-audit==2.10.1",
   "pytest==9.2.0",
   "pytest-cov==7.1.0",
-  "pytest-xdist==3.8.0",
-  "ruff==0.17.6",
+  "pytest-xdist==3.9.0",
+  "ruff==0.17.7",
   "types-jsonschema==4.26.0.20261006",
-  "types-regex==2026.12.8.20261209",
+  "types-regex==2026.12.10.20261216",
   "types-simplejson==4.3.0.20261112",
   "types-waitress==3.0.1.20261202",
 ]
